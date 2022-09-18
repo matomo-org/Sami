@@ -219,7 +219,7 @@ class Renderer
             );
 
             foreach ($this->theme->getTemplates('class') as $template => $target) {
-                $this->save($project, sprintf($target, str_replace('\\', '/', $class->getName())), $template, $variables);
+                $this->save($project, sprintf($target, str_replace('\\', '/', $class->getName())), (string) $template, $variables);
             }
         }
     }
