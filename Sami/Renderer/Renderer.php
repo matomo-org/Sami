@@ -219,7 +219,7 @@ class Renderer
             );
 
             foreach ($this->theme->getTemplates('class') as $template => $target) {
-                $this->save($project, sprintf($target, str_replace('\\', '/', $class->getName())), $template, $variables);
+                $this->save($project, sprintf($target, str_replace('\\', '/', $class->getName())), (string) $template, $variables);
             }
         }
     }
@@ -243,16 +243,16 @@ class Renderer
     {
         $items = array();
         foreach ($project->getProjectClasses() as $class) {
-            $letter = strtoupper(substr($class->getShortName(), 0, 1));
+            $letter = strtoupper(substr((string) $class->getShortName(), 0, 1));
             $items[$letter][] = array('class', $class);
 
             foreach ($class->getProperties() as $property) {
-                $letter = strtoupper(substr($property->getName(), 0, 1));
+                $letter = strtoupper(substr((string) $property->getName(), 0, 1));
                 $items[$letter][] = array('property', $property);
             }
 
             foreach ($class->getMethods() as $method) {
-                $letter = strtoupper(substr($method->getName(), 0, 1));
+                $letter = strtoupper(substr((string) $method->getName(), 0, 1));
                 $items[$letter][] = array('method', $method);
             }
         }
