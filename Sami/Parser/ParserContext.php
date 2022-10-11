@@ -54,6 +54,10 @@ class ParserContext
 
     public function addAlias($alias, $name)
     {
+		if (is_null($alias)) {
+			$aliases = explode('\\', $name);
+			$alias = array_pop($aliases);
+		}
         $this->aliases[(string) $alias] = $name;
     }
 
