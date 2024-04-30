@@ -713,7 +713,7 @@
         },
         {
             "name": "twig/twig",
-            "version": "v2.4.8",
+            "version": "v3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
