@@ -16,7 +16,7 @@ use Sami\Reflection\ClassReflection;
 use Sami\Reflection\MethodReflection;
 use Sami\Reflection\PropertyReflection;
 
-class TwigExtension extends \Twig_Extension
+class TwigExtension extends Twig\Extension\AbstractExtension
 {
     protected $markdown;
     protected $project;
