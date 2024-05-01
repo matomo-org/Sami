@@ -15,8 +15,9 @@ use Michelf\MarkdownExtra;
 use Sami\Reflection\ClassReflection;
 use Sami\Reflection\MethodReflection;
 use Sami\Reflection\PropertyReflection;
+use Twig\Extension\AbstractExtension;
 
-class TwigExtension extends Twig\Extension\AbstractExtension
+class TwigExtension extends AbstractExtension
 {
     protected $markdown;
     protected $project;
