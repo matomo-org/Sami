@@ -158,6 +158,7 @@ class Sami extends Container
             return new ThemeSet($templates);
         };
 
+        /*
         $this['twig'] = function () {
             $twig = new \Twig_Environment(new \Twig_Loader_Filesystem(array('/')), array(
                 'strict_variables' => true,
@@ -165,6 +166,23 @@ class Sami extends Container
                 'auto_reload' => true,
                 'cache' => false,
             ));
+            $twig->addExtension(new TwigExtension());
+
+            return $twig;
+        };
+        */
+
+        $this['twig'] = function () {
+
+            $loader = new \Twig\Loader\FilesystemLoader('/');
+
+            $twig = new \Twig\Environment($loader, [
+                'strict_variables' => true,
+                'debug' => true,
+                'auto_reload' => true,
+                'cache' => false,  // Set to a directory or false to disable
+            ]);
+
             $twig->addExtension(new TwigExtension());
 
             return $twig;
