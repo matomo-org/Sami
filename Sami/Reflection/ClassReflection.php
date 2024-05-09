@@ -316,7 +316,7 @@ class ClassReflection extends Reflection
 
     public function setNamespace($namespace)
     {
-        $this->namespace = ltrim($namespace, '\\');
+        $this->namespace = $namespace ? ltrim($namespace, '\\') : "";
     }
 
     public function getNamespace()
