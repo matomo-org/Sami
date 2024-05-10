@@ -70,4 +70,14 @@ class Index implements \Serializable
     {
         list($this->classes, $this->versions, $this->namespaces) = unserialize($data);
     }
+
+    public function __serialize()
+    {
+        return serialize(array($this->classes, $this->versions, $this->namespaces));
+    }
+
+    public function __unserialize($data)
+    {
+        list($this->classes, $this->versions, $this->namespaces) = unserialize($data);
+    }
 }
