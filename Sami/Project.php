@@ -38,6 +38,8 @@ class Project
     /** @var Renderer */
     protected $renderer;
 
+    protected $interfaces;
+
     /** @var ClassReflection[] */
     protected $classes;
 
