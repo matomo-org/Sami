@@ -25,6 +25,8 @@ use PhpParser\Node\Stmt\TraitUse as TraitUseNode;
 use PhpParser\Node\Stmt\Trait_ as TraitNode;
 use PhpParser\Node\Stmt\Use_ as UseNode;
 use PhpParser\Node\NullableType;
+use PhpParser\Node\IntersectionType;
+use PhpParser\Node\UnionType;
 use Sami\Project;
 use Sami\Reflection\ClassReflection;
 use Sami\Reflection\ConstantReflection;
@@ -172,6 +174,8 @@ class NodeVisitor extends NodeVisitorAbstract
             } elseif ($param->type instanceof NullableType) {
                 $type = $param->type->type;
                 $typeStr = (string) $param->type->type;
+            } elseif ($param->type instanceof UnionType || $param->type instanceof IntersectionType) {
+                $typeStr = $this->getCompositeTypeAsString($param->type);
             } elseif (null !== $param->type) {
                 $typeStr = (string) $param->type;
             }
@@ -220,6 +224,8 @@ class NodeVisitor extends NodeVisitorAbstract
             $returnTypeStr = (string) $returnType;
         } elseif ($returnType instanceof NullableType) {
             $returnTypeStr = (string) $returnType->type;
+        } elseif ($returnType instanceof UnionType || $returnType instanceof IntersectionType) {
+            $returnTypeStr = $this->getCompositeTypeAsString($returnType);
         } elseif (null !== $returnType) {
             $returnTypeStr = (string) $returnType;
         }
@@ -334,6 +340,27 @@ class NodeVisitor extends NodeVisitorAbstract
         }
 
         return array();
+    }
+
+    /**
+     * Returns the string representation of a union or intersection type, eg "string|int".
+     *
+     * Unlike the other type nodes, UnionType and IntersectionType cannot be cast to string.
+     *
+     * @param UnionType|IntersectionType $type
+     *
+     * @return string
+     */
+    protected function getCompositeTypeAsString($type)
+    {
+        $separator = $type instanceof IntersectionType ? '&' : '|';
+
+        $subTypes = array();
+        foreach ($type->types as $subType) {
+            $subTypes[] = (string) $subType;
+        }
+
+        return implode($separator, $subTypes);
     }
 
     protected function resolveHint($hints)
